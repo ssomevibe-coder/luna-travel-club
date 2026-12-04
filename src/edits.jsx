@@ -7,6 +7,7 @@ const EditContext = createContext(null);
 const defaults = {
   tagline: false, reviewOptimized: false, searchNotice: false, loginNotice: false,
   cabinLineDeleted: false, serviceNotesDeleted: false,
+  susanSignature: false, susanCatStatusDeleted: false,
   ...Object.fromEntries(records.filter(entry => entry.anomaly && !entry.forumTopic).map(entry => ['record.' + entry.id, false])),
 };
 export const repairFields = Object.keys(defaults);
@@ -119,10 +120,12 @@ export function EditableText({ field, original, replacement, label }) {
   </span>;
 }
 export function SusanDetails() {
+  const { edits } = useEdits();
   return <><dl>
-    <div><dt>个性签名</dt><dd>我再也不要回<span className="signature-corrected">地球<sup>✓</sup></span>了</dd></div>
+    <div><dt>个性签名</dt><dd>我再也不要回<EditableText field="susanSignature" original="月球" replacement="地球" label="修改个性签名中的月球"/>了</dd></div>
     <div><dt>年龄</dt><dd>42岁</dd></div>
-    <div><dt>家庭情况</dt><dd>宠物猫　死亡</dd></div>
+    <div><dt>家庭情况</dt><dd>宠物猫{!edits.susanCatStatusDeleted && <>　<DeletePrompt
+      field="susanCatStatusDeleted" prompt={<>死亡<sup aria-hidden="true">?</sup></>} label="处理宠物猫的状态"/></>}</dd></div>
   </dl><p>[ 数据缺失 T/S：<strong>监视报告</strong> ]</p></>;
 }
 export function Reviews() {
