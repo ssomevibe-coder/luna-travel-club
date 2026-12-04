@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.pnpm-store/
+
+# Local planning notes and review screenshots
+/关键词与网页目录.md
+/README.md
+/preview.png
+/susan-initial.png
+/susan-preview.png

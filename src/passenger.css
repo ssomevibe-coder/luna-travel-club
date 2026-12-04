@@ -1,0 +1,117 @@
+.passenger-sections {
+  display: flex;
+  gap: clamp(16px, 4vw, 38px);
+  border-bottom: 1px solid #30383e;
+}
+.passenger-sections button {
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 14px 0;
+  color: #a4afb7;
+  font-size: 14px;
+}
+.passenger-sections button[aria-pressed="true"] {
+  color: #f0f1e4;
+  border-color: var(--yellow);
+}
+.passenger-page .profile-heading > div { min-width: 0; }
+.passenger-page .avatar { flex-shrink: 0; }
+.passenger-real-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #aab5bd;
+}
+.passenger-real-name :is(input, button) {
+  width: 9em;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 4px 3px;
+  border: 0;
+  border-bottom: 1px solid #75818b;
+  border-radius: 0;
+  background: transparent;
+  color: #f4f4f2;
+  font: inherit;
+  text-align: left;
+}
+.passenger-real-name :is(input, button):focus-visible { outline-offset: 2px; }
+.passenger-inbox {
+  max-width: 730px;
+  margin: 24px 0;
+  border: 1px solid #30383e;
+  padding: clamp(16px, 4vw, 32px);
+  background: #0c1014;
+}
+.passenger-inbox h2, .fan-club h2 { font-size: 19px; font-weight: 500; }
+.passenger-messages { display: grid; gap: 14px; margin: 22px 0; }
+.passenger-messages p {
+  width: fit-content;
+  max-width: min(90%, 490px);
+  padding: 12px 16px;
+  margin: 0;
+  background: #1a2228;
+  border-radius: 2px 12px 12px 12px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #dbe0e5;
+}
+.passenger-messages .outgoing {
+  justify-self: end;
+  background: #242c28;
+  border-radius: 12px 2px 12px 12px;
+}
+.passenger-messages span {
+  display: block;
+  margin-bottom: 4px;
+  color: #aab6bc;
+  font-size: 11px;
+}
+.passenger-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid #30383e;
+  padding-top: 16px;
+}
+.passenger-replies button {
+  border: 1px solid #48565b;
+  padding: 10px 14px;
+  background: transparent;
+  color: #e2e5dd;
+  text-align: left;
+  font-size: 13px;
+}
+.passenger-replies button:hover { border-color: var(--yellow); }
+.passenger-offline { color: #a4afb7; font-size: 12px; }
+.fan-club > p { max-width: 42em; color: #aab5bd; line-height: 1.9; }
+.fan-club h2 { margin: 38px 0 18px; }
+.fan-club ul { list-style: none; padding: 0; }
+.fan-club a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: clamp(12px, 4vw, 38px);
+  align-items: baseline;
+  padding: 23px 4px;
+  border-top: 1px solid #30383e;
+}
+.fan-club a:hover strong { color: var(--yellow); }
+.fan-club a strong { font-weight: 500; }
+.fan-club a span { color: #a4afb7; font-size: 12px; }
+.fan-club a b { font-weight: 400; }
+.ship-gallery-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 32px;
+}
+.ship-gallery .ship-gallery-heading h2 { margin: 0; }
+.ship-gallery-heading a { padding: 8px 0; }
+.ship-gallery-heading a:hover { color: var(--yellow); }
