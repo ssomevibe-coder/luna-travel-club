@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { EditableText, repairFields, useEdits } from './edits';
+import { endings } from './endings';
 import './account.css';
 
 const administrator = { username: 'admin', password: 'amster', role: '网站管理员', level: 1 };
@@ -215,21 +216,6 @@ export function Workbench() {
   );
 }
 
-const endings = {
-  perfect: {
-    number: '结局一',
-    title: '完美达成',
-    status: '全部修复 · 验收通过',
-    letter: '末班乘客合上舷窗的那一刻，官网重新开放了预订。人事部发来一封感谢信，称这次修订让每位旅客都能看见最美的月球。你翻回那条五星评价，头像再也没有亮过。',
-  },
-  regret: {
-    number: '结局二',
-    title: '遗憾收场',
-    status: '仍有异常 · 验收未通过',
-    letter: '航班照常离港。你的验收单被退回，备注栏只写着“有内容未处理”。夜班结束前，你再一次打开官网。页面的某个角落，仍有人试着让地球听见。',
-  },
-};
-
 export function Ending() {
   const { id } = useParams();
   const game = useGame();
@@ -238,7 +224,10 @@ export function Ending() {
   const ending = endings[id];
   return (
     <AccountFrame title={ending.title} section={ending.number + ' · 工作台回执'}>
-      <article className="panel ending-panel"><h2>{ending.status}</h2><p>{ending.letter}</p></article>
+      <article className="panel ending-panel">
+        <h2>{ending.status}</h2>
+        {ending.paragraphs.map(text => <p key={text}>{text}</p>)}
+      </article>
       <div className="account-actions"><Link className="button light" to="/home">继续浏览官网</Link><Link className="button" to="/workbench">返回工作台</Link></div>
     </AccountFrame>
   );

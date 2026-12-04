@@ -235,20 +235,18 @@ export const records = [
       '「月亮将带来治愈、迎接新生。赞美月亮。」',
     ],
   },
-  {
-    id: 'chief-diary', title: '渴月教主日记', type: '私人手稿', level: 0,
-    keyword: '日记',
-    forumTopic: { title: '渴月教主日记', path: '/forum/thread/chief-diary', format: 'manuscript' },
-    summary: '第一册，夹着一角被洗软的窗帘布。',
-    body: [
-      '「旧港下了一整天雨。我在窗帘背后坐到傍晚，手背那块日光怎么擦都还在。有人敲门喊我教主，我才想起去开灯。原来一直黑着。」',
-      '「乔登带走了聚会簿，把一页渴月大仪放在我的茶杯底下。上面留着其他继承人的空栏。轮到我签字时，窗帘缝里伸进一小片月光。我把手递过去，等它认出我来。」',
-      '页末留着次日晨会的手写安排。「明早借我一张椅子，我要在窗边等待征收。」最后四个字的纸面已经被橡皮擦薄了。',
-    ],
-  },
 ];
 
 export const forumOnlyEntries = [
+  {
+    id: 'chief-diary', keyword: '日记', type: '私人手稿',
+    forumTopic: { title: '渴月教主日记', path: '/forum/thread/chief-diary', format: 'manuscript' },
+    body: [
+      '新城下了一整天雨，渴月AI气象台投入使用这么久，他们鲜少给这样的机会——海滨集团那群富公阔太要晒日光浴，我嗤之以鼻，全都是人面兽心，冠冕堂皇。补月芯片后遗症愈发严重，推进渴月大仪刻不容缓——地球在数百年前那场大爆炸里早已消亡，创立一个新城，也不过是铸造一个围城。我们不能坐以待毙——月亮，明明折射的同样是日光，却不再像那残忍的太阳。月光圣母必有其通灵属性，吾为信徒受之庇佑，理应回应月光感召，延续我大乔家传承脉络，降下月亮以救苍生。',
+      '有人敲门喊我教主，我才想起去开灯。原来一直黑着。那么为什么，我族的皮肤会是亮晶晶的……？',
+      '我相信这是月光落下的神迹，它再次让我坚信我们所做的一切都是为了全体人类。赞美月亮。',
+    ],
+  },
   {
     id: 'offering-list', keyword: '献灵',
     forumTopic: { title: '献灵名单', heading: '第487期', path: '/forum/thread/offering-list' },
@@ -258,10 +256,6 @@ export const forumOnlyEntries = [
       { screenName: '橙子汽水', realName: '程映橙', status: '已献灵' },
       { screenName: '苏珊', realName: '苏珊', status: '待献灵' },
     ],
-  },
-  {
-    id: 'offering-records', keyword: '献灵',
-    forumTopic: { title: '献灵记录', path: '/forum/thread/offering-records' },
   },
   {
     id: 'offering-cabin', keyword: '舱房',

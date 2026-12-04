@@ -97,7 +97,9 @@
 .account-shortcuts a { display: inline-flex; gap: 22px; border-bottom: 1px solid #49545b; padding: 8px 0; margin-right: 16px; font-size: 14px; }
 .account-shortcuts span { color: var(--yellow); }
 .account-panel > .button { margin-top: 12px; }
-.ending-panel p { max-width: 54em; line-height: 2; }
+.ending-panel { max-width: 48rem; padding: clamp(20px, 4vw, 44px); }
+.ending-panel p { margin: 1.25em 0; font-size: 16px; line-height: 1.95; }
+.ending-panel p:last-child { color: #ebeee7; margin-bottom: 0; }
 @media (max-width: 600px) {
   .offer-page { padding: 110px 14px 35px; }
   .offer-reference { letter-spacing: 0; }
