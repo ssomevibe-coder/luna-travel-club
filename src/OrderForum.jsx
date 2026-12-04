@@ -119,7 +119,7 @@ function ForumArticle({ entry }) {
       </tr>)}</tbody>
     </table>;
   }
-  if (entry.forumTopic.format === 'manuscript') {
+  if (entry.forumTopic.format === 'manuscript' || entry.forumTopic.format === 'transcript') {
     return <article className="forum-manuscript">
       <p className="manuscript-note">{entry.summary}</p>
       {entry.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}

@@ -1,4 +1,11 @@
 .site-header { gap: clamp(15px, 3.5vw, 60px); }
+.journey-intro {
+  max-width: min(32em, 83vw);
+  margin: 14px 0 0;
+  color: #b5bec1;
+  font-size: 14px;
+  line-height: 1.8;
+}
 .header-account { display: flex; align-items: center; gap: 10px; margin-left: auto; font-size: 13px; white-space: nowrap; }
 .header-account span { color: #62686b; }
 .header-account button { background: none; border: 0; padding: 6px 0; font: inherit; }
@@ -25,6 +32,28 @@
 .archive-page p { max-width: 65ch; font-size: 16px; line-height: 2; }
 .archive-page p.abstract { color: #e5e8e9; font-size: 19px; padding-bottom: 20px; margin-top: 0; border-bottom: 1px solid #30383c; }
 .archive-page.internal { border-left: 3px solid #8b9370; }
+.archive-page strong { color: #edf0eb; }
+.archive-page p.ink-chant {
+  width: fit-content;
+  max-width: 100%;
+  margin: 30px 0 12px;
+  color: #ec5158;
+  font: 800 clamp(24px, 4vw, 48px)/1.55 "KaiTi", "STKaiti", serif;
+}
+.ink-chant span { display: block; }
+.ink-chant span:first-child { transform: rotate(-2deg); }
+.ink-chant span:nth-child(2) { padding-left: .3em; transform: rotate(1deg); }
+.ink-chant span:last-child { transform: rotate(-1deg); }
+.damaged-line { margin: 1em 0; line-height: 1.8; }
+.damaged-blocks { color: #9ba2a4; overflow-wrap: anywhere; }
+.damaged-query, .damage-options button {
+  background: transparent;
+  color: var(--yellow);
+  font: inherit;
+}
+.damaged-query { padding: 0; border: none; text-align: left; }
+.damage-options { display: flex; gap: 10px; margin-top: 8px; }
+.damage-options button { border: 1px solid #676e4a; padding: 4px 14px; }
 .record-links { margin-top: 28px; font-size: 13px; }
 @media(max-width:850px) {
   .site-header { gap: 16px; }

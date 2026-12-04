@@ -219,7 +219,7 @@
   padding: clamp(20px, 4vw, 48px);
   font: 17px/2 "STSong", "SimSun", serif;
 }
-.forum-manuscript p { max-width: 40em; margin: 0 auto 1em; }
+.forum-manuscript p { max-width: 40em; margin: 0 auto 1em; white-space: pre-line; }
 .forum-manuscript p:last-child { margin-bottom: 0; }
 .manuscript-note { color: #73535a; }
 

@@ -8,22 +8,16 @@ const passengers = {
     name: '林小满',
     avatar: '林',
     itinerary: '地出观景线',
-    reviewTitle: '照片装不下那一整颗地球',
-    review: '观景窗前有一道细白线，领队说看到蓝色露出来就可以按快门。我只顾着看，连拍十几张全糊了。倒是低重力体验时蹦起来的那张特别好笑，已经换成手机壁纸啦！',
   },
   zhe: {
     name: '旅行中的阿哲',
     avatar: '哲',
     itinerary: '月面漫步线',
-    reviewTitle: '有人帮忙看表，终于能慢慢走了',
-    review: '接驳时间对得很准，行李到了房门口才要自己提。月面散步比想象中累，每一步先落脚尖再踩实。走到最后大家都学会了，还排成一队给彼此录像。值回票价。',
   },
   orange: {
     name: '橙子汽水',
     avatar: '橙',
     itinerary: '月畔餐叙线',
-    reviewTitle: '热橙汁旁边是一整颗地球',
-    review: '本来以为飞船上只能吃袋装饭，结果餐厅端上来的是热汤。杯底能吸住桌面，杯里的橙汁却在我眼前晃成了一个圆球。朋友忙着找相机，谁也没舍得先喝。',
   },
   susan: {
     name: '苏珊',
@@ -166,6 +160,7 @@ function MemberProfile({ entry }) {
   const member = passengers[entry.id];
   const isSusan = entry.id === 'susan';
   const optimized = isSusan && edits.reviewOptimized;
+  const journal = entry.body.map(text => <p key={text}><RecordText entry={entry} text={text}/></p>);
   const sections = isSusan ? ['个人简介', '内容测评', '私信聊天'] : ['个人简介', '内容测评'];
   return (
     <div className="passenger-page">
@@ -188,15 +183,17 @@ function MemberProfile({ entry }) {
           </div>
           {isSusan ? <SusanDetails/> : <>
             <p>{entry.summary}</p>
-            {entry.body.map(text => <p key={text}><RecordText entry={entry} text={text}/></p>)}
+            {journal}
           </>}
         </article>
       )}
       {section === '内容测评' && (
         <article className="panel passenger-review">
           <div className="review-top"><span>{member.itinerary}</span><span className="review-stars" aria-label="五星评价">★★★★★</span></div>
-          <h2>{optimized ? '窗边的地月合一' : member.reviewTitle}</h2>
-          <p>{isSusan ? (optimized ? susanPositiveReview : entry.body[0]) : member.review}</p>
+          {isSusan ? <>
+            <h2>{optimized ? '窗边的地月合一' : member.reviewTitle}</h2>
+            <p>{optimized ? susanPositiveReview : entry.body[0]}</p>
+          </> : journal}
         </article>
       )}
       {section === '私信聊天' && <DirectMessages/>}

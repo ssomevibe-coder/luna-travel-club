@@ -7,7 +7,7 @@ import {
 import './styles.css';
 import Moon from './Moon';
 import ShipGallery from './ShipGallery';
-import { EditProvider, EditableText, RecordText, Reviews } from './edits';
+import { DamagedCabinLine, EditProvider, EditableText, RecordText, Reviews } from './edits';
 import { GameProvider, useGame, Offer, Login, Account, Workbench, Ending } from './Account';
 import { Passenger, FanClub } from './Passenger';
 import OrderForum, { ForumHome, ForumLogin } from './OrderForum';
@@ -90,6 +90,7 @@ function Home() {
         <div className="eyebrow"><span/>下一站，月球</div>
         <h1>{brand}<span className="title-dot">.</span></h1>
         <p className="tagline">这将会是一场<EditableText field="tagline" original="有去无回" replacement="流连忘返" label="修改首页宣传文案"/>的奇妙旅程！</p>
+        <p className="journey-intro">渴月AI已接入全程，为露娜号自动化旅程提供便利、保驾护航。请乘客尽情享受这段愉快美好的渴月旅程！</p>
         <div className="hero-actions">
           <Link to="/entry/itinerary" className="button light">旅游线路介绍 <span aria-hidden="true">↗</span></Link>
           <button type="button" className="text-link reviews-jump" onClick={() => document.getElementById('ship-environment')?.scrollIntoView()}>太空飞船环境 <span aria-hidden="true">↓</span></button>
@@ -124,6 +125,14 @@ function Search() {
   </Frame>;
 }
 
+function ArchiveParagraph({ entry, text }) {
+  if (entry.chant && text.startsWith(entry.chant)) {
+    return <p className="ink-chant">{text.split('\n').map((line, i) => <span key={i}>{line}</span>)}</p>;
+  }
+  if (entry.id === 'cabins' && /^▇+$/.test(text)) return <DamagedCabinLine text={text}/>;
+  return <p><RecordText entry={entry} text={text}/></p>;
+}
+
 function Entry() {
   const { id } = useParams();
   const { level } = useGame();
@@ -145,7 +154,7 @@ function Entry() {
     {passengerIds.includes(id) ? <Passenger entry={entry}/> : id === 'club' ? <FanClub entry={entry}/> :
       <article className={'panel archive-page' + (entry.level ? ' internal' : '')}>
         <p className="abstract">{entry.summary}</p>
-        {entry.body.map(paragraph => <p key={paragraph}><RecordText entry={entry} text={paragraph}/></p>)}
+        {entry.body.map(paragraph => <ArchiveParagraph key={paragraph} entry={entry} text={paragraph}/>)}
         {entry.links?.length > 0 && <div className="record-links">
           {entry.links.map(link => <Link key={link.id} to={'/entry/' + link.id}>{link.label} ↗</Link>)}
         </div>}

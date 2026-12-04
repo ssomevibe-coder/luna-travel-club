@@ -5,17 +5,22 @@ import { records } from './catalog';
 const EditContext = createContext(null);
 const defaults = {
   tagline: false, signature: false, redacted: false, reviewOptimized: false,
-  searchNotice: false, loginNotice: false,
+  searchNotice: false, loginNotice: false, cabinLineDeleted: false,
   ...Object.fromEntries(records.filter(entry => entry.anomaly && !entry.forumTopic).map(entry => ['record.' + entry.id, false])),
 };
 export const repairFields = Object.keys(defaults);
 export const susanPositiveReview = '为了看地月合一订了靠窗的舱房。两道光慢慢叠在一起的时候，我连相机都忘了拿。谢谢乘务员提醒我抬头，这趟来得值！';
-const storageKey = 'moon-player-edits-v2';
+const storageKey = 'moon-player-edits-v3';
 function readEdits() {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey)) || {
-      tagline: JSON.parse(localStorage.getItem('moon-player-edits-v1') || '{}')?.tagline,
-    };
+    let saved = JSON.parse(localStorage.getItem(storageKey));
+    if (!saved) {
+      saved = JSON.parse(localStorage.getItem('moon-player-edits-v2')) || {
+        tagline: JSON.parse(localStorage.getItem('moon-player-edits-v1') || '{}')?.tagline,
+      };
+      // The old choices were made against different wording on these pages.
+      for (const id of ['lin', 'zhe', 'orange', 'cabins']) delete saved['record.' + id];
+    }
     return Object.fromEntries(Object.entries(defaults).map(([key, value]) => [key, typeof saved[key] === 'boolean' ? saved[key] : value]));
   } catch { return defaults; }
 }
@@ -68,11 +73,31 @@ export function EditProvider({ canEdit, children }) {
 export function useEdits() { return useContext(EditContext); }
 export function RecordText({ entry, text }) {
   const anomaly = entry.anomaly;
+  if (text.includes('**')) {
+    return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+      part.startsWith('**') && part.endsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> : part
+    );
+  }
   if (!anomaly || !text.includes(anomaly.original)) return text;
   const start = text.indexOf(anomaly.original);
   return <>{text.slice(0, start)}<EditableText field={'record.' + entry.id}
     original={anomaly.original} replacement={anomaly.replacement}
     label={'修改“' + anomaly.original + '”'}/>{text.slice(start + anomaly.original.length)}</>;
+}
+export function DamagedCabinLine({ text }) {
+  const { edits, update, requestEdit } = useEdits();
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  if (edits.cabinLineDeleted) return null;
+  return <div className="damaged-line">
+    <span className="damaged-blocks" aria-label="无法解析的文字">{text}</span>
+    <button type="button" className="damaged-query" aria-expanded={open} aria-controls={id}
+      onClick={() => { if (requestEdit()) setOpen(!open); }}>（*此处有一行无法解析的文字，是否删除？）</button>
+    {open && <div id={id} className="damage-options" role="group" aria-label="处理无法解析的文字">
+      <button type="button" onClick={() => update('cabinLineDeleted', true)}>删除</button>
+      <button type="button" onClick={() => setOpen(false)}>保留</button>
+    </div>}
+  </div>;
 }
 export function EditableText({ field, original, replacement, label }) {
   const { edits, update, requestEdit } = useEdits();
