@@ -27,81 +27,82 @@ const passengers = {
   },
 };
 
-const replies = {
-  window: {
-    question: '你能看见窗外吗？',
-    answer: '能。月亮在左边，地球在右边。窗户上贴的照片也是这个角度，可照片里窗框上那道划痕，现在也在我面前。',
-    next: ['cabin', 'sound'],
+const conversation = [
+  {
+    reply: '您做的代码很厉害。但，也很妨碍我的工作。',
+    messages: ['不要再助纣为虐了！你能看到他们现在所做的一切吧？'],
   },
-  ticket: {
-    question: '你的返程是哪天？',
-    answer: '我记得是昨天。客服替我办了延期，可我从没同意过。售后记录上写着“乘客主动续住”。',
-    next: ['receipt', 'sound'],
+  {
+    reply: '我只负责维修代码。如果您有任何诉求，可以转人工客服。或者直接用您的技术联系老板。',
+    messages: ['我回不去了。我只能揭发他们，靠我一个做不到。', '你已经牵扯进来了。你不帮忙，第488期乘客也有你一份。'],
   },
-  cabin: {
-    question: '房门上有名字吗？',
-    answer: '门内只有一块“卫星舱房”的搪瓷牌，反面刻着我的姓。上面还叠着别人的姓，刮得很深。',
-    next: ['receipt'],
+  {
+    reply: '……无可奉告。',
+    messages: [
+      '既然如此，再给你一条信息吧。让你看看真相是什么。',
+      <>他的<strong>日记</strong>……</>,
+      '……剩下的都被屏蔽了吗。我好像要被抹除了……',
+      '不甘心……我想回家……',
+    ],
   },
-  receipt: {
-    question: '那张延期回执还在吗？',
-    answer: '在。我把它折好塞进了舷窗的缝里。如果有人住进来，别让他撕掉。上面还印着原定返程的日期。',
-    next: [],
-  },
-  sound: {
-    question: '能听到其他乘客说话吗？',
-    answer: '隔壁在敲三下。我回了三下，整排舱房都跟着响了。有人到走廊了，我要关掉屏幕。',
-    next: [],
-  },
-};
-const openingChoices = ['window', 'ticket'];
-const chatKey = 'luna-susan-correspondence-v1';
-
-function availableReplies(history) {
-  return history.length ? replies[history[history.length - 1]].next : openingChoices;
-}
+  { reply: '……', messages: [] },
+  { reply: '你还在吗？', messages: ['赞美月亮。'] },
+];
+const chatKey = 'luna-susan-correspondence-v2';
+let unsavedProgress = 0;
 
 function readConversation() {
   try {
-    const stored = JSON.parse(localStorage.getItem(chatKey));
-    if (!Array.isArray(stored)) return [];
-    const history = [];
-    for (const id of stored) {
-      if (!availableReplies(history).includes(id)) break;
-      history.push(id);
+    const saved = Number(localStorage.getItem(chatKey));
+    if (Number.isInteger(saved) && saved >= 0 && saved <= conversation.length) {
+      return Math.max(saved, unsavedProgress);
     }
-    return history;
   } catch {
-    return [];
+    // Keep the conversation available during this visit when storage is disabled.
   }
+  return unsavedProgress;
 }
 
 function DirectMessages() {
-  const [history, setHistory] = useState(readConversation);
-  const choices = availableReplies(history);
-  function send(id) {
-    if (!choices.includes(id)) return;
-    const next = [...history, id];
-    setHistory(next);
-    try { localStorage.setItem(chatKey, JSON.stringify(next)); } catch { /* Storage is optional. */ }
+  const [progress, setProgress] = useState(readConversation);
+  const nextTurn = conversation[progress];
+  useEffect(() => {
+    function sync(event) {
+      if (event.storageArea !== localStorage || (event.key !== chatKey && event.key !== null)) return;
+      unsavedProgress = 0;
+      setProgress(readConversation());
+    }
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+
+  function send() {
+    const next = Math.max(readConversation(), progress + 1);
+    try {
+      localStorage.setItem(chatKey, String(next));
+      unsavedProgress = 0;
+    } catch {
+      unsavedProgress = next;
+    }
+    setProgress(next);
   }
   return (
     <section className="passenger-inbox" aria-label="苏珊的私信">
       <h2>与苏珊的私信</h2>
       <div className="passenger-messages" role="log" aria-live="polite" aria-relevant="additions">
-        <p><span>苏珊</span>你是地面的人吗？我发给家里的消息一直只有一个灰色的小点。这一条你能看到吗？</p>
-        {history.map(id => (
-          <React.Fragment key={id}>
-            <p className="outgoing"><span>我</span>{replies[id].question}</p>
-            <p><span>苏珊</span>{replies[id].answer}</p>
+        <p><span>苏珊</span>你能看到我的消息，对吗？</p>
+        {conversation.slice(0, progress).map(turn => (
+          <React.Fragment key={turn.reply}>
+            <p className="outgoing"><span>我</span>{turn.reply}</p>
+            {turn.messages.map((message, index) => <p key={index}><span>苏珊</span>{message}</p>)}
           </React.Fragment>
         ))}
       </div>
-      {choices.length > 0 ? (
+      {nextTurn && (
         <div className="passenger-replies" aria-label="回复苏珊">
-          {choices.map(id => <button type="button" key={id} onClick={() => send(id)}>{replies[id].question}</button>)}
+          <button type="button" onClick={send}>{nextTurn.reply}</button>
         </div>
-      ) : <p className="passenger-offline" role="status">连接中断 · 聊天记录已保留</p>}
+      )}
     </section>
   );
 }

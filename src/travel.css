@@ -54,6 +54,7 @@
 .damaged-query { padding: 0; border: none; text-align: left; }
 .damage-options { display: flex; gap: 10px; margin-top: 8px; }
 .damage-options button { border: 1px solid #676e4a; padding: 4px 14px; }
+.signature-corrected { color: #91d69c; }
 .record-links { margin-top: 28px; font-size: 13px; }
 @media(max-width:850px) {
   .site-header { gap: 16px; }

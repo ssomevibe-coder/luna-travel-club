@@ -88,7 +88,6 @@
   font-size: 13px;
 }
 .passenger-replies button:hover { border-color: var(--yellow); }
-.passenger-offline { color: #a4afb7; font-size: 12px; }
 .fan-club > p { max-width: 42em; color: #aab5bd; line-height: 1.9; }
 .fan-club h2 { margin: 38px 0 18px; }
 .fan-club ul { list-style: none; padding: 0; }

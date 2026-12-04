@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { forumThreads, searchForumThreads } from './data';
+import InlineEmphasis from './InlineEmphasis';
 import Moon from './Moon';
 import { useForum } from './ForumSession';
 import './forum.css';
@@ -121,8 +122,8 @@ function ForumArticle({ entry }) {
   }
   if (entry.forumTopic.format === 'manuscript' || entry.forumTopic.format === 'transcript') {
     return <article className="forum-manuscript">
-      <p className="manuscript-note">{entry.summary}</p>
-      {entry.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      {entry.summary && <p className="manuscript-note">{entry.summary}</p>}
+      {entry.body.map(paragraph => <p key={paragraph}><InlineEmphasis text={paragraph}/></p>)}
     </article>;
   }
   if (!entry.body) return null;

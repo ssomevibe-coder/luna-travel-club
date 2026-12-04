@@ -7,7 +7,7 @@ import {
 import './styles.css';
 import Moon from './Moon';
 import ShipGallery from './ShipGallery';
-import { DamagedCabinLine, EditProvider, EditableText, RecordText, Reviews } from './edits';
+import { ConfidentialNotes, DamagedCabinLine, EditProvider, EditableText, RecordText, Reviews } from './edits';
 import { GameProvider, useGame, Offer, Login, Account, Workbench, Ending } from './Account';
 import { Passenger, FanClub } from './Passenger';
 import OrderForum, { ForumHome, ForumLogin } from './OrderForum';
@@ -155,6 +155,7 @@ function Entry() {
       <article className={'panel archive-page' + (entry.level ? ' internal' : '')}>
         <p className="abstract">{entry.summary}</p>
         {entry.body.map(paragraph => <ArchiveParagraph key={paragraph} entry={entry} text={paragraph}/>)}
+        {entry.confidentialNotes && <ConfidentialNotes notes={entry.confidentialNotes}/>}
         {entry.links?.length > 0 && <div className="record-links">
           {entry.links.map(link => <Link key={link.id} to={'/entry/' + link.id}>{link.label} ↗</Link>)}
         </div>}

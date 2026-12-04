@@ -1,11 +1,12 @@
 import React, { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { records } from './catalog';
+import InlineEmphasis from './InlineEmphasis';
 
 const EditContext = createContext(null);
 const defaults = {
-  tagline: false, signature: false, redacted: false, reviewOptimized: false,
-  searchNotice: false, loginNotice: false, cabinLineDeleted: false,
+  tagline: false, reviewOptimized: false, searchNotice: false, loginNotice: false,
+  cabinLineDeleted: false, serviceNotesDeleted: false,
   ...Object.fromEntries(records.filter(entry => entry.anomaly && !entry.forumTopic).map(entry => ['record.' + entry.id, false])),
 };
 export const repairFields = Object.keys(defaults);
@@ -73,31 +74,40 @@ export function EditProvider({ canEdit, children }) {
 export function useEdits() { return useContext(EditContext); }
 export function RecordText({ entry, text }) {
   const anomaly = entry.anomaly;
-  if (text.includes('**')) {
-    return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-      part.startsWith('**') && part.endsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> : part
-    );
-  }
-  if (!anomaly || !text.includes(anomaly.original)) return text;
+  if (!anomaly || !text.includes(anomaly.original)) return <InlineEmphasis text={text}/>;
   const start = text.indexOf(anomaly.original);
   return <>{text.slice(0, start)}<EditableText field={'record.' + entry.id}
     original={anomaly.original} replacement={anomaly.replacement}
     label={'修改“' + anomaly.original + '”'}/>{text.slice(start + anomaly.original.length)}</>;
 }
-export function DamagedCabinLine({ text }) {
-  const { edits, update, requestEdit } = useEdits();
+function DeletePrompt({ field, prompt, label }) {
+  const { update, requestEdit } = useEdits();
   const [open, setOpen] = useState(false);
   const id = useId();
+  return <>
+    <button type="button" className="damaged-query" aria-expanded={open} aria-controls={id}
+      onClick={() => { if (requestEdit()) setOpen(!open); }}>{prompt}</button>
+    {open && <span id={id} className="damage-options" role="group" aria-label={label}>
+      <button type="button" onClick={() => update(field, true)}>删除</button>
+      <button type="button" onClick={() => setOpen(false)}>保留</button>
+    </span>}
+  </>;
+}
+export function DamagedCabinLine({ text }) {
+  const { edits } = useEdits();
   if (edits.cabinLineDeleted) return null;
   return <div className="damaged-line">
     <span className="damaged-blocks" aria-label="无法解析的文字">{text}</span>
-    <button type="button" className="damaged-query" aria-expanded={open} aria-controls={id}
-      onClick={() => { if (requestEdit()) setOpen(!open); }}>（*此处有一行无法解析的文字，是否删除？）</button>
-    {open && <div id={id} className="damage-options" role="group" aria-label="处理无法解析的文字">
-      <button type="button" onClick={() => update('cabinLineDeleted', true)}>删除</button>
-      <button type="button" onClick={() => setOpen(false)}>保留</button>
-    </div>}
+    <DeletePrompt field="cabinLineDeleted" prompt="（*此处有一行无法解析的文字，是否删除？）" label="处理无法解析的文字"/>
   </div>;
+}
+export function ConfidentialNotes({ notes }) {
+  const { edits } = useEdits();
+  return <>
+    <p>[此条讯息已由人工介入]{!edits.serviceNotesDeleted &&
+      <DeletePrompt field="serviceNotesDeleted" prompt="（*以下信息为高度机密，请删除！）" label="处理机密信息"/>}</p>
+    {!edits.serviceNotesDeleted && notes.map(note => <p key={note}>{note}</p>)}
+  </>;
 }
 export function EditableText({ field, original, replacement, label }) {
   const { edits, update, requestEdit } = useEdits();
@@ -109,13 +119,11 @@ export function EditableText({ field, original, replacement, label }) {
   </span>;
 }
 export function SusanDetails() {
-  const { edits, update, requestEdit } = useEdits();
-  const [open, setOpen] = useState(false);
   return <><dl>
-    <div><dt>个性签名</dt><dd>我再也不要回<EditableText field="signature" original="月球" replacement="地球" label="修改个性签名中的月球"/>了</dd></div>
-    <div><dt>年龄</dt><dd>30岁</dd></div><div><dt>宠物猫</dt><dd>死亡</dd></div>
-    {edits.redacted ? <div className="redacted-row"><dt><span className="redacted" aria-label="字段已隐去">████</span></dt><dd><span className="redacted" aria-label="内容已隐去">██████</span></dd></div> : <div className="anomaly-row"><dt>异化程度</dt><dd><span className="editable"><button className="edit-trigger" aria-label="查看异化程度信息" aria-expanded={open} onClick={() => { if (requestEdit()) setOpen(!open); }}>88%<sup>?</sup></button>{open && <span className="edit-menu redact-menu" role="group" aria-label="系统提示"><span>该数据未知来源，请删除</span><button onClick={() => { update('redacted', true); setOpen(false); }}>删除</button><button onClick={() => setOpen(false)}>保持现状</button></span>}</span></dd></div>}
-  </dl><p>我在前台见过一份监视报告。里面有一张我家厨房的照片，是从窗户外面拍的。</p></>;
+    <div><dt>个性签名</dt><dd>我再也不要回<span className="signature-corrected">地球<sup>✓</sup></span>了</dd></div>
+    <div><dt>年龄</dt><dd>42岁</dd></div>
+    <div><dt>家庭情况</dt><dd>宠物猫　死亡</dd></div>
+  </dl><p>[ 数据缺失 T/S：<strong>监视报告</strong> ]</p></>;
 }
 export function Reviews() {
   const { edits, update, requestEdit } = useEdits();
