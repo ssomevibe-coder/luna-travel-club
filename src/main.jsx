@@ -191,7 +191,7 @@ function App() {
     const site = location.pathname.startsWith('/forum') ? '渴月教内部论坛' : brand;
     document.title = heading && !heading.includes(site) ? heading + ' · ' + site : site;
   }, [location.pathname, location.search]);
-  const { username } = useGame();
+  const { username, offerComplete } = useGame();
   return <EditProvider canEdit={username === 'admin'}><Routes>
     <Route path="/forum/login" element={<ForumLogin/>}/>
     <Route path="/forum" element={<ForumHome/>}/>
@@ -200,7 +200,7 @@ function App() {
       {!entry.forumOnly && <Route path={'/entry/' + entry.id} element={<Navigate to={entry.searchPath ?? entry.forumTopic.path} replace/>}/>}
     </React.Fragment>)}
     <Route element={<TravelLayout/>}>
-      <Route path="/" element={<Offer/>}/>
+      <Route path="/" element={offerComplete ? <Navigate to="/home" replace/> : <Offer/>}/>
       <Route path="/offer" element={<Offer/>}/>
       <Route path="/home" element={<Home/>}/>
       <Route path="/login" element={<Login/>}/>

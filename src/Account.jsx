@@ -102,8 +102,6 @@ export function useGame() {
 }
 
 export function Offer() {
-  const { offerComplete } = useGame();
-  if (offerComplete) return <Navigate to="/home" replace/>;
   return (
     <main className="offer-page">
       <div className="offer-mailbox"><span className="mail-symbol" aria-hidden="true">✉</span> 工作邮箱 <span aria-hidden="true">/</span> 收件箱</div>
