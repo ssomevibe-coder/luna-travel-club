@@ -196,7 +196,7 @@ export const records = [
   },
   {
     id: 'invocation', title: '渴月大仪', type: '仪式档案', level: 0,
-    keyword: '渴月大仪',
+    keyword: '仪式',
     forumTopic: {
       title: '渴月大仪', path: '/forum/thread/invocation', format: 'manuscript',
     },
