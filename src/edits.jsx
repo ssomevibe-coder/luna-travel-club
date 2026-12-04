@@ -5,7 +5,7 @@ import InlineEmphasis from './InlineEmphasis';
 
 const EditContext = createContext(null);
 const defaults = {
-  tagline: false, reviewOptimized: false, searchNotice: false, loginNotice: false,
+  tagline: false, reviewOptimized: false, searchNotice: false,
   cabinLineDeleted: false, serviceNotesDeleted: false,
   susanSignature: false, susanCatStatusDeleted: false,
   ...Object.fromEntries(records.filter(entry => entry.anomaly && !entry.forumTopic).map(entry => ['record.' + entry.id, false])),

@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { EditableText, repairFields, useEdits } from './edits';
+import { repairFields, useEdits } from './edits';
 import { endings } from './endings';
 import './account.css';
 
@@ -167,7 +167,7 @@ export function Login() {
   }
   return (
     <AccountFrame title="用户登录" section="玉蟾集团 · 账户服务">
-      <p className="index-note">首次登录请使用邀请函中的账号和密码。系统会核对您的<EditableText field="loginNotice" original="遗体" replacement="身份" label="修改登录说明中的遗体"/>。</p>
+      <p className="index-note">首次登录请使用邀请函中的账号和密码。</p>
       <form onSubmit={submit} className="account-form" autoComplete="off">
         <label>账号<input name="username" required value={username} onChange={event => setUsername(event.target.value)} autoCapitalize="none" spellCheck={false}/></label>
         <label>密码<input name="password" required type="password" value={password} onChange={event => setPassword(event.target.value)}/></label>
